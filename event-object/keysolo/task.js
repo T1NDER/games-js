@@ -17,14 +17,16 @@ class Game {
   }
 
   registerEvents() {
-    /*
-      TODO:
-      Написать обработчик события, который откликается
-      на каждый введённый символ.
-      В случае правильного ввода символа вызываем this.success()
-      При неправильном вводе символа - this.fail();
-      DOM-элемент текущего символа находится в свойстве this.currentSymbol.
-     */
+    document.addEventListener("keydown", (event) => {
+
+      if (!this.currentSymbol) return;
+
+      const key = event.key.toLowerCase();
+      const value = this.currentSymbol.textContent.toLowerCase();      
+      
+      return (key === value) ? this.success(): this.fail();
+      
+    })
   }
 
   success() {
